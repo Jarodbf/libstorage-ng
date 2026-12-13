@@ -515,7 +515,7 @@
       <name>/etc/crypttab</name>
     </File>
     <File>
-      <name>/etc/mdadm.conf</name>
+      <name>/etc/mdadm/mdadm.conf</name>
       <content>DEVICE containers partitions</content>
       <content>ARRAY /dev/md0 UUID=2ce25515:3d255c09:a0e91f18:d9c098d3</content>
     </File>

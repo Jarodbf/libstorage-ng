@@ -1880,7 +1880,7 @@
       <name>/etc/crypttab</name>
     </File>
     <File>
-      <name>/etc/mdadm.conf</name>
+      <name>/etc/mdadm/mdadm.conf</name>
     </File>
     <File>
       <name>/proc/mdstat</name>

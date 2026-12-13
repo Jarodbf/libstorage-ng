@@ -739,7 +739,7 @@
       <name>/etc/crypttab</name>
     </File>
     <File>
-      <name>/etc/mdadm.conf</name>
+      <name>/etc/mdadm/mdadm.conf</name>
       <content>ARRAY metadata=ddf UUID=ff03741d:35e167d9:7975b563:f63ad6a1</content>
       <content>ARRAY /dev/md/a container=ff03741d:35e167d9:7975b563:f63ad6a1 member=0 UUID=44d1de20:051ec20c:9b464412:c1402fbf</content>
       <content>ARRAY /dev/md/b container=ff03741d:35e167d9:7975b563:f63ad6a1 member=1 UUID=7176ee6c:157fad2a:03304d57:5154c195</content>

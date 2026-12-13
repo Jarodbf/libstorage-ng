@@ -55,6 +55,7 @@ libdevices_la_SOURCES =					\
 	BitlockerV2Impl.h	BitlockerV2Impl.cc	\
 	Bcache.h		Bcache.cc		\
 	BcacheImpl.h		BcacheImpl.cc		\
+	BcacheTools.h					\
 	BcacheCset.h		BcacheCset.cc		\
 	BcacheCsetImpl.h	BcacheCsetImpl.cc
 

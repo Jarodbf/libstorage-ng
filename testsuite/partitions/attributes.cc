@@ -100,5 +100,6 @@ BOOST_AUTO_TEST_CASE(test_id_on_gpt_old_parted)
 
     sda1->set_id(ID_SWAP);
 
-    BOOST_CHECK_THROW(sda1->set_id(ID_LINUX_HOME), Exception);
+    // Debian: ids parted cannot set are set with sfdisk, so no exception
+    BOOST_CHECK_NO_THROW(sda1->set_id(ID_LINUX_HOME));
 }

@@ -32,6 +32,7 @@
 #include "storage/Holders/User.h"
 #include "storage/Devices/BcacheImpl.h"
 #include "storage/Devices/BcacheCsetImpl.h"
+#include "storage/Devices/BcacheTools.h"
 #include "storage/Devicegraph.h"
 #include "storage/SystemInfo/SystemInfoImpl.h"
 #include "storage/UsedFeatures.h"
@@ -693,18 +694,22 @@ namespace storage
 	{
 	    const BlkDevice* backing_device = get_backing_device();
 
-	    SystemCmd::Args cmd_args1 = { BCACHE_BIN, "make", "-B", backing_device->get_name() };
-
 	    wait_for_devices({ backing_device });
 
-	    SystemCmd cmd1(cmd_args1, SystemCmd::DoThrow);
+	    if (bcache_tools::has_bcache_bin())
+	    {
+		SystemCmd::Args cmd_args1 = { BCACHE_BIN, "make", "-B", backing_device->get_name() };
+		SystemCmd cmd1(cmd_args1, SystemCmd::DoThrow);
+	    }
+	    else
+	    {
+		// Debian: make-bcache and registration through sysfs
+		bcache_tools::make("-B", backing_device->get_name());
+	    }
 
 	    wait_for_devices({ get_non_impl() });
 
-	    SystemCmd::Args cmd_args2 = { BCACHE_BIN, "set-cachemode", backing_device->get_name(),
-		toString(cache_mode) };
-
-	    SystemCmd cmd2(cmd_args2, SystemCmd::DoThrow);
+	    do_update_cache_mode();
 	}
     }
 
@@ -756,9 +761,17 @@ namespace storage
     void
     Bcache::Impl::do_deactivate() const
     {
-	SystemCmd::Args cmd_args = { BCACHE_BIN, "unregister", get_backing_device()->get_name() };
-
-	SystemCmd cmd(cmd_args, SystemCmd::DoThrow);
+	if (bcache_tools::has_bcache_bin())
+	{
+	    SystemCmd::Args cmd_args = { BCACHE_BIN, "unregister", get_backing_device()->get_name() };
+	    SystemCmd cmd(cmd_args, SystemCmd::DoThrow);
+	}
+	else
+	{
+	    // Debian: stop the bcache device of the backing device through sysfs
+	    bcache_tools::sysfs_write(bcache_tools::sysfs_dir(get_backing_device()->get_name()) +
+				      "/bcache/stop", "1");
+	}
 
 	wait_for_detach_devices({ get_non_impl() });
     }
@@ -792,10 +805,18 @@ namespace storage
     void
     Bcache::Impl::do_attach_bcache_cset() const
     {
-	SystemCmd::Args cmd_args = { BCACHE_BIN, "attach", get_bcache_cset()->get_uuid(),
-	    get_backing_device()->get_name() };
-
-	SystemCmd cmd(cmd_args, SystemCmd::DoThrow);
+	if (bcache_tools::has_bcache_bin())
+	{
+	    SystemCmd::Args cmd_args = { BCACHE_BIN, "attach", get_bcache_cset()->get_uuid(),
+		get_backing_device()->get_name() };
+	    SystemCmd cmd(cmd_args, SystemCmd::DoThrow);
+	}
+	else
+	{
+	    // Debian: attach through sysfs
+	    bcache_tools::sysfs_write(bcache_tools::sysfs_dir(get_backing_device()->get_name()) +
+				      "/bcache/attach", get_bcache_cset()->get_uuid());
+	}
     }
 
 
@@ -825,9 +846,17 @@ namespace storage
     void
     Bcache::Impl::do_detach_bcache_cset() const
     {
-	SystemCmd::Args cmd_args = { BCACHE_BIN, "detach", get_backing_device()->get_name() };
-
-	SystemCmd cmd(cmd_args, SystemCmd::DoThrow);
+	if (bcache_tools::has_bcache_bin())
+	{
+	    SystemCmd::Args cmd_args = { BCACHE_BIN, "detach", get_backing_device()->get_name() };
+	    SystemCmd cmd(cmd_args, SystemCmd::DoThrow);
+	}
+	else
+	{
+	    // Debian: detach through sysfs
+	    bcache_tools::sysfs_write(bcache_tools::sysfs_dir(get_backing_device()->get_name()) +
+				      "/bcache/detach", "1");
+	}
     }
 
 
@@ -853,10 +882,18 @@ namespace storage
     void
     Bcache::Impl::do_update_cache_mode() const
     {
-	SystemCmd::Args cmd_args = { BCACHE_BIN, "set-cachemode", get_backing_device()->get_name(),
-	    toString(get_cache_mode()) };
-
-	SystemCmd cmd(cmd_args, SystemCmd::DoThrow);
+	if (bcache_tools::has_bcache_bin())
+	{
+	    SystemCmd::Args cmd_args = { BCACHE_BIN, "set-cachemode", get_backing_device()->get_name(),
+		toString(get_cache_mode()) };
+	    SystemCmd cmd(cmd_args, SystemCmd::DoThrow);
+	}
+	else
+	{
+	    // Debian: cache mode through sysfs
+	    bcache_tools::sysfs_write(bcache_tools::sysfs_dir(get_backing_device()->get_name()) +
+				      "/bcache/cache_mode", toString(get_cache_mode()));
+	}
     }
 
 

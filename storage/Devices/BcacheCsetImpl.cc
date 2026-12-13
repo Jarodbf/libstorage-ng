@@ -29,6 +29,7 @@
 #include "storage/Utils/SystemCmd.h"
 #include "storage/SystemInfo/SystemInfoImpl.h"
 #include "storage/Devices/BcacheCsetImpl.h"
+#include "storage/Devices/BcacheTools.h"
 #include "storage/Devices/Bcache.h"
 #include "storage/Devices/BlkDeviceImpl.h"
 #include "storage/Holders/User.h"
@@ -268,13 +269,23 @@ namespace storage
 
 	const BlkDevice* blk_device = get_blk_devices()[0];
 
-	SystemCmd::Args cmd_args = { BCACHE_BIN, "make", "-C", blk_device->get_name() };
-
 	wait_for_devices({ blk_device });
 
-	SystemCmd cmd(cmd_args, SystemCmd::DoThrow);
+	vector<string> output;
 
-	for (const string& line : cmd.stdout())
+	if (bcache_tools::has_bcache_bin())
+	{
+	    SystemCmd::Args cmd_args = { BCACHE_BIN, "make", "-C", blk_device->get_name() };
+	    SystemCmd cmd(cmd_args, SystemCmd::DoThrow);
+	    output = cmd.stdout();
+	}
+	else
+	{
+	    // Debian: make-bcache prints the same "Set UUID:" line
+	    output = bcache_tools::make("-C", blk_device->get_name());
+	}
+
+	for (const string& line : output)
 	{
 	    smatch match;
 
@@ -348,11 +359,18 @@ namespace storage
 
 	const BlkDevice* blk_device = get_blk_devices().front();
 
-	SystemCmd::Args cmd_args = { BCACHE_BIN, "unregister", blk_device->get_name() };
-
-	SystemCmd cmd(cmd_args, SystemCmd::DoThrow);
-
 	string cset_name = SYSFS_DIR "/fs/bcache/" + get_uuid();
+
+	if (bcache_tools::has_bcache_bin())
+	{
+	    SystemCmd::Args cmd_args = { BCACHE_BIN, "unregister", blk_device->get_name() };
+	    SystemCmd cmd(cmd_args, SystemCmd::DoThrow);
+	}
+	else
+	{
+	    // Debian: unregister the cache set through sysfs
+	    bcache_tools::sysfs_write(cset_name + "/unregister", "1");
+	}
 
 	wait_for_detach_devices({ cset_name });
     }

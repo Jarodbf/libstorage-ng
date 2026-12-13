@@ -18,14 +18,14 @@ setup(const vector<string>& etc_mdadm)
 {
     Mockup::set_mode(Mockup::Mode::PLAYBACK);
 
-    Mockup::set_file("/etc/mdadm.conf", etc_mdadm);
+    Mockup::set_file(ETC_MDADM, etc_mdadm);
 }
 
 
 void
 check(const vector<string>& etc_mdadm)
 {
-    Mockup::File file = Mockup::get_file("/etc/mdadm.conf");
+    Mockup::File file = Mockup::get_file(ETC_MDADM);
 
     string lhs = boost::join(file.content, "\n");
     string rhs = boost::join(etc_mdadm, "\n");
