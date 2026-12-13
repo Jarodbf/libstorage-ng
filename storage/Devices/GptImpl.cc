@@ -221,10 +221,9 @@ namespace storage
 	if (contains(supported_ids, id))
 	    return true;
 
-	// For more ids the type command of parted 3.6 is needed.
-
-	if (!PartedVersion::supports_type_command())
-	    return false;
+	// For more ids the type command of parted 3.6 is needed. Debian 12 has parted
+	// 3.5: sfdisk (util-linux) sets the type instead, see
+	// Partition::Impl::do_set_type_id().
 
 	static const vector<unsigned int> more_supported_ids = {
 	    ID_LINUX_HOME, ID_LINUX_SERVER_DATA, ID_LINUX_ROOT_ARM, ID_LINUX_ROOT_AARCH64,

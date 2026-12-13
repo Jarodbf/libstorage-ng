@@ -30,7 +30,8 @@
 #include "storage/Utils/AsciiFile.h"
 
 
-#define ETC_MDADM "/etc/mdadm.conf"
+// Debian 12: mdadm and its initramfs hook read /etc/mdadm/mdadm.conf
+#define ETC_MDADM "/etc/mdadm/mdadm.conf"
 
 
 namespace storage

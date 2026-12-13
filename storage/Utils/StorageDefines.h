@@ -104,6 +104,7 @@
 #define BTRFS_BIN "/sbin/btrfs"
 #define WIPEFS_BIN "/sbin/wipefs"
 #define BLKDISCARD_BIN "/usr/sbin/blkdiscard"
+#define SFDISK_BIN "/usr/sbin/sfdisk"
 
 #define BCACHE_BIN "/usr/sbin/bcache"
 

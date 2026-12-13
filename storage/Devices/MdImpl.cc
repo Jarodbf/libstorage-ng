@@ -1253,10 +1253,10 @@ namespace storage
 	Text text = tenser(tense,
 			   // TRANSLATORS: displayed before action,
 			   // %1$s is replaced by md name (e.g. /dev/md0)
-			   _("Add %1$s to /etc/mdadm.conf"),
+			   _("Add %1$s to /etc/mdadm/mdadm.conf"),
 			   // TRANSLATORS: displayed during action,
 			   // %1$s is replaced by md name (e.g. /dev/md0)
-			   _("Adding %1$s to /etc/mdadm.conf"));
+			   _("Adding %1$s to /etc/mdadm/mdadm.conf"));
 
 	return sformat(text, get_name());
     }
@@ -1284,10 +1284,10 @@ namespace storage
 	Text text = tenser(tense,
 			   // TRANSLATORS: displayed before action,
 			   // %1$s is replaced by md name (e.g. /dev/md0)
-			   _("Remove %1$s from /etc/mdadm.conf"),
+			   _("Remove %1$s from /etc/mdadm/mdadm.conf"),
 			   // TRANSLATORS: displayed during action,
 			   // %1$s is replaced by md name (e.g. /dev/md0)
-			   _("Removing %1$s from /etc/mdadm.conf"));
+			   _("Removing %1$s from /etc/mdadm/mdadm.conf"));
 
 	return sformat(text, get_name());
     }

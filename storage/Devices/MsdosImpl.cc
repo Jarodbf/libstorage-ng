@@ -169,10 +169,8 @@ namespace storage
 	    return true;
 
 	// For more ids the type command of parted 3.6 or the old suse specific type flag
-	// is needed.
-
-	if (!PartedVersion::supports_type_command() && !PartedVersion::supports_old_type_flag())
-	    return false;
+	// is needed. Debian 12 has parted 3.5: sfdisk (util-linux) sets the type
+	// instead, see Partition::Impl::do_set_type_id().
 
 	return id > 0 && id <= 255;
     }

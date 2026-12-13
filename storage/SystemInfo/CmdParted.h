@@ -211,6 +211,9 @@ namespace storage
 
 	void scan_stderr(const vector<string>& stderr);
 
+	// Debian 12: ids of MS-DOS partitions read by sfdisk (parted 3.5 has no "type-id")
+	void scan_msdos_ids_with_sfdisk();
+
 	vector<string> tokenize(const string& line) const;
 
 	static const map<const char*, PtType> name_to_pt_type;

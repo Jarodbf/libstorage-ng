@@ -82,8 +82,63 @@ namespace storage
 
 	parse(cmd.stdout(), cmd.stderr());
 
+	if (label == PtType::MSDOS && !entries.empty() && !PartedVersion::supports_type_command() &&
+	    !PartedVersion::supports_old_type_flag())
+	    scan_msdos_ids_with_sfdisk();
+
 	if (PartedVersion::print_triggers_udev())
 	    udevadm.set_settle_needed();
+    }
+
+
+    void
+    Parted::scan_msdos_ids_with_sfdisk()
+    {
+	// The JSON output of parted 3.5 (Debian 12) has no "type-id" for MS-DOS
+	// partitions (added in parted 3.6): only the ids parted knows as flags (swap,
+	// lvm, raid...) are found, every other partition (extended, NTFS, FAT...)
+	// would look like Linux. sfdisk of util-linux reads the real type byte. The
+	// partitions are matched by their start sector.
+
+	try
+	{
+	    SystemCmd cmd({ SFDISK_BIN, "--json", device }, SystemCmd::DoThrow);
+
+	    JsonFile json_file(cmd.stdout());
+
+	    json_object* table;
+	    vector<json_object*> nodes;
+	    if (!get_child_node(json_file.get_root(), "partitiontable", table) ||
+		!get_child_nodes(table, "partitions", nodes))
+		return;
+
+	    for (json_object* node : nodes)
+	    {
+		unsigned long long start;
+		string type;
+		if (!get_child_value(node, "start", start) || !get_child_value(node, "type", type))
+		    continue;
+
+		for (Entry& entry : entries)
+		{
+		    if (entry.region.get_start() != start)
+			continue;
+
+		    std::istringstream data(type);
+		    classic(data);
+		    unsigned int id = 0;
+		    data >> std::hex >> id;
+		    if (!data.fail() && id != 0)
+			entry.id = id;
+		}
+	    }
+	}
+	catch (const Exception& exception)
+	{
+	    ST_CAUGHT(exception);
+
+	    y2war("reading the MS-DOS partition ids of " << device << " with sfdisk failed");
+	}
     }
 
 

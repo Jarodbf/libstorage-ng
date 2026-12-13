@@ -1244,6 +1244,33 @@ namespace storage
 	{
 	    cmd_args << "set" << to_string(get_number()) << string(it->second) << "on";
 	}
+	else if ((is_msdos(partition_table) || is_gpt(partition_table)) &&
+		 !PartedVersion::supports_type_command() && !PartedVersion::supports_old_type_flag())
+	{
+	    // Debian 12: parted 3.5 has no 'type' command (parted 3.6) and no 'swap' flag
+	    // for MS-DOS, so sfdisk of util-linux sets the type: a hex byte for MS-DOS,
+	    // a GUID for GPT. The kernel does not need to know about a type change.
+
+	    string type;
+
+	    if (is_msdos(partition_table))
+	    {
+		type = sformat("%02x", get_id());
+	    }
+	    else
+	    {
+		map<unsigned int, const char*>::const_iterator it2 = Parted::id_to_uuid.find(get_id());
+		if (it2 == Parted::id_to_uuid.end())
+		    ST_THROW(Exception("impossible to set partition id"));
+		type = it2->second;
+	    }
+
+	    SystemCmd::Args sfdisk_args = { SFDISK_BIN, "--no-reread", "--no-tell-kernel", "--part-type",
+		partitionable->get_name(), to_string(get_number()), type };
+
+	    SystemCmd cmd(sfdisk_args, SystemCmd::DoThrow);
+	    return;
+	}
 	else if (is_msdos(partition_table))
 	{
 	    if (PartedVersion::supports_type_command())
