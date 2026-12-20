@@ -101,7 +101,8 @@
 #define DMSETUP_BIN "/sbin/dmsetup"
 #define DMRAID_BIN "/sbin/dmraid"
 #define BCACHEFS_BIN "/usr/sbin/bcachefs"
-#define BTRFS_BIN "/sbin/btrfs"
+// Debian: btrfs-progs installs btrfs in /bin (SUSE: /sbin)
+#define BTRFS_BIN "/usr/bin/btrfs"
 #define WIPEFS_BIN "/sbin/wipefs"
 #define BLKDISCARD_BIN "/usr/sbin/blkdiscard"
 #define SFDISK_BIN "/usr/sbin/sfdisk"
@@ -138,7 +139,8 @@
 
 #define RPCBIND_BIN "/sbin/rpcbind"
 
-#define EFIBOOTMGR_BIN "/usr/sbin/efibootmgr"
+// Debian: efibootmgr is in /bin (SUSE: /usr/sbin)
+#define EFIBOOTMGR_BIN "/usr/bin/efibootmgr"
 
 #define NTFSRESIZE_BIN "/usr/sbin/ntfsresize"
 #define XFSGROWFS_BIN "/usr/sbin/xfs_growfs"

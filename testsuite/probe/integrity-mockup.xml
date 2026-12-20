@@ -35,33 +35,33 @@
     </Command>
     <Command>
       <!-- output faked -->
-      <name>/sbin/btrfs --version</name>
+      <name>/usr/bin/btrfs --version</name>
       <stdout>btrfs-progs v6.0</stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs filesystem df (device:/dev/mapper/crypto)</name>
+      <name>/usr/bin/btrfs filesystem df (device:/dev/mapper/crypto)</name>
       <stdout>Data, single: total=8.00MiB, used=0.00B</stdout>
       <stdout>System, DUP: total=8.00MiB, used=16.00KiB</stdout>
       <stdout>Metadata, DUP: total=256.00MiB, used=128.00KiB</stdout>
       <stdout>GlobalReserve, single: total=3.50MiB, used=0.00B</stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs filesystem show</name>
+      <name>/usr/bin/btrfs filesystem show</name>
       <stdout>Label: none  uuid: 737d1600-e45a-4084-883d-a0b239399e8e</stdout>
       <stdout>	Total devices 1 FS bytes used 144.00KiB</stdout>
       <stdout>	devid    1 size 4.65GiB used 536.00MiB path /dev/mapper/crypto</stdout>
       <stdout></stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs qgroup show -rep --raw (device:/dev/mapper/crypto)</name>
+      <name>/usr/bin/btrfs qgroup show -rep --raw (device:/dev/mapper/crypto)</name>
       <stderr>ERROR: can't list qgroups: quotas not enabled</stderr>
       <exit-code>1</exit-code>
     </Command>
     <Command>
-      <name>/sbin/btrfs subvolume list -a -puq (device:/dev/mapper/crypto)</name>
+      <name>/usr/bin/btrfs subvolume list -a -puq (device:/dev/mapper/crypto)</name>
     </Command>
     <Command>
-      <name>/sbin/btrfs subvolume show (device:/dev/mapper/crypto)</name>
+      <name>/usr/bin/btrfs subvolume show (device:/dev/mapper/crypto)</name>
       <stdout>/</stdout>
       <stdout>	Name: 			&lt;FS_TREE&gt;</stdout>
       <stdout>	UUID: 			e7e38311-58f0-4edf-b78e-11281ef668b1</stdout>

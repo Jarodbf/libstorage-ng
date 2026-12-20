@@ -12,26 +12,26 @@
     </Command>
     <Command>
       <!-- output faked -->
-      <name>/sbin/btrfs --version</name>
+      <name>/usr/bin/btrfs --version</name>
       <stdout>btrfs-progs v6.0</stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs filesystem df (device:/dev/sdc)</name>
+      <name>/usr/bin/btrfs filesystem df (device:/dev/sdc)</name>
       <stdout>Data, single: total=8.00MiB, used=0.00B</stdout>
       <stdout>System, DUP: total=8.00MiB, used=16.00KiB</stdout>
       <stdout>Metadata, DUP: total=1.00GiB, used=176.00KiB</stdout>
       <stdout>GlobalReserve, single: total=3.25MiB, used=0.00B</stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs qgroup show -rep --raw (device:/dev/sdc)</name>
+      <name>/usr/bin/btrfs qgroup show -rep --raw (device:/dev/sdc)</name>
       <stderr>ERROR: can't list qgroups: quotas not enabled</stderr>
       <exit-code>1</exit-code>
     </Command>
     <Command>
-      <name>/sbin/btrfs subvolume list -a -puq (device:/dev/sdc)</name>
+      <name>/usr/bin/btrfs subvolume list -a -puq (device:/dev/sdc)</name>
     </Command>
     <Command>
-      <name>/sbin/btrfs subvolume show (device:/dev/sdc)</name>
+      <name>/usr/bin/btrfs subvolume show (device:/dev/sdc)</name>
       <stdout>/</stdout>
       <stdout>	Name: 			&lt;FS_TREE&gt;</stdout>
       <stdout>	UUID: 			7988fda9-cb00-4c9f-baad-c251c9e3cd6b</stdout>

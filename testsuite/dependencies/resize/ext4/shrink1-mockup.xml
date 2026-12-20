@@ -5,7 +5,7 @@
       <name>/usr/bin/udevadm settle --timeout=20</name>
     </Command>
     <Command>
-      <name>/usr/sbin/parted --script --ignore-busy /dev/sdc unit s resizepart 1 18876415</name>
+      <name>/usr/sbin/parted ---pretend-input-tty --ignore-busy /dev/sdc unit s resizepart 1 18876415</name>
       <stdout>Warning: Shrinking partition /dev/sdc1, data loss possible.</stdout>
     </Command>
     <Command>

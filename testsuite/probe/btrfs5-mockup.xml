@@ -12,25 +12,25 @@
     </Command>
     <Command>
       <!-- output faked -->
-      <name>/sbin/btrfs --version</name>
+      <name>/usr/bin/btrfs --version</name>
       <stdout>btrfs-progs v6.0</stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs filesystem df (device:/dev/sdb1)</name>
+      <name>/usr/bin/btrfs filesystem df (device:/dev/sdb1)</name>
       <stdout>Data, single: total=8.00MiB, used=0.00B</stdout>
       <stdout>System, single: total=4.00MiB, used=16.00KiB</stdout>
       <stdout>Metadata, single: total=8.00MiB, used=176.00KiB</stdout>
       <stdout>GlobalReserve, single: total=3.25MiB, used=0.00B</stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs filesystem show</name>
+      <name>/usr/bin/btrfs filesystem show</name>
       <stdout>Label: none  uuid: d7c6297b-c069-4ab5-983e-e599c607e9b8</stdout>
       <stdout>	Total devices 1 FS bytes used 192.00KiB</stdout>
       <stdout>	devid    1 size 8.00GiB used 20.00MiB path /dev/sdb1</stdout>
       <stdout></stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs qgroup show -rep --raw (device:/dev/sdb1)</name>
+      <name>/usr/bin/btrfs qgroup show -rep --raw (device:/dev/sdb1)</name>
       <stdout>qgroupid         rfer         excl     max_rfer     max_excl parent  </stdout>
       <stdout>--------         ----         ----     --------     -------- ------  </stdout>
       <stdout>0/5             16384        16384         none         none ---     </stdout>
@@ -42,17 +42,17 @@
       <stdout>2/0             32768        32768         none         none ---     </stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs subvolume get-default (device:/dev/sdb1)</name>
+      <name>/usr/bin/btrfs subvolume get-default (device:/dev/sdb1)</name>
       <stdout>ID 5 (FS_TREE)</stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs subvolume list -a -puq (device:/dev/sdb1)</name>
+      <name>/usr/bin/btrfs subvolume list -a -puq (device:/dev/sdb1)</name>
       <stdout>ID 256 gen 6 parent 5 top level 5 parent_uuid -                                    uuid 9d58ce83-b782-af4f-82d8-bade65729e92 path a</stdout>
       <stdout>ID 257 gen 7 parent 5 top level 5 parent_uuid -                                    uuid 8b0b47b7-cfd2-de46-9f67-05f1759aeb5b path b</stdout>
       <stdout>ID 259 gen 9 parent 5 top level 5 parent_uuid -                                    uuid 32051630-38a5-cb4c-bc2f-b6a8d7b86442 path d</stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs subvolume show (device:/dev/sdb1)</name>
+      <name>/usr/bin/btrfs subvolume show (device:/dev/sdb1)</name>
       <stdout>/</stdout>
       <stdout>	Name: 			&lt;FS_TREE&gt;</stdout>
       <stdout>	UUID: 			c5afde93-7537-4aae-a0c1-ebff41452490</stdout>

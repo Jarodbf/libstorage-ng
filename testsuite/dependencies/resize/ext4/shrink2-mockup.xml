@@ -9,7 +9,7 @@
       <!-- stdout missing -->
     </Command>
     <Command>
-      <name>/usr/sbin/parted --script --ignore-busy /dev/sdc unit s resizepart 6 39852031</name>
+      <name>/usr/sbin/parted ---pretend-input-tty --ignore-busy /dev/sdc unit s resizepart 6 39852031</name>
       <!-- stdout missing -->
     </Command>
     <Command>

@@ -17,25 +17,25 @@
     </Command>
     <Command>
       <!-- output faked -->
-      <name>/sbin/btrfs --version</name>
+      <name>/usr/bin/btrfs --version</name>
       <stdout>btrfs-progs v6.0</stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs filesystem df (device:/dev/sda2)</name>
+      <name>/usr/bin/btrfs filesystem df (device:/dev/sda2)</name>
       <stdout>Data, single: total=3.01GiB, used=2.89GiB</stdout>
       <stdout>System, DUP: total=8.00MiB, used=16.00KiB</stdout>
       <stdout>Metadata, DUP: total=256.00MiB, used=68.16MiB</stdout>
       <stdout>GlobalReserve, single: total=6.86MiB, used=0.00B</stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs filesystem df (device:/dev/sda3)</name>
+      <name>/usr/bin/btrfs filesystem df (device:/dev/sda3)</name>
       <stdout>Data, single: total=8.00MiB, used=64.00KiB</stdout>
       <stdout>System, DUP: total=8.00MiB, used=16.00KiB</stdout>
       <stdout>Metadata, DUP: total=256.00MiB, used=112.00KiB</stdout>
       <stdout>GlobalReserve, single: total=3.25MiB, used=0.00B</stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs filesystem show</name>
+      <name>/usr/bin/btrfs filesystem show</name>
       <stdout>Label: none  uuid: 3df53f69-df60-4481-888f-99072f9c516f</stdout>
       <stdout>	Total devices 1 FS bytes used 2.96GiB</stdout>
       <stdout>	devid    1 size 18.55GiB used 3.52GiB path /dev/sda2</stdout>
@@ -46,21 +46,21 @@
       <stdout></stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs qgroup show -rep --raw (device:/dev/sda2)</name>
+      <name>/usr/bin/btrfs qgroup show -rep --raw (device:/dev/sda2)</name>
       <stderr>ERROR: can't list qgroups: quotas not enabled</stderr>
       <exit-code>1</exit-code>
     </Command>
     <Command>
-      <name>/sbin/btrfs qgroup show -rep --raw (device:/dev/sda3)</name>
+      <name>/usr/bin/btrfs qgroup show -rep --raw (device:/dev/sda3)</name>
       <stderr>ERROR: can't list qgroups: quotas not enabled</stderr>
       <exit-code>1</exit-code>
     </Command>
     <Command>
-      <name>/sbin/btrfs subvolume get-default (device:/dev/sda2)</name>
+      <name>/usr/bin/btrfs subvolume get-default (device:/dev/sda2)</name>
       <stdout>ID 285 gen 264 top level 266 path @/.snapshots/8/snapshot</stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs subvolume list -a -puq (device:/dev/sda2)</name>
+      <name>/usr/bin/btrfs subvolume list -a -puq (device:/dev/sda2)</name>
       <stdout>ID 256 gen 30 parent 5 top level 5 parent_uuid -                                    uuid 891bfe67-410b-904e-a0b0-0d6a6ada05d7 path @</stdout>
       <stdout>ID 258 gen 265 parent 256 top level 256 parent_uuid -                                    uuid 4e688778-11db-434f-bc92-d64ac334c118 path &lt;FS_TREE&gt;/@/var</stdout>
       <stdout>ID 259 gen 70 parent 256 top level 256 parent_uuid -                                    uuid 5b8b84b7-6739-6b43-9bc0-b32e987cb2e5 path &lt;FS_TREE&gt;/@/usr/local</stdout>
@@ -83,10 +83,10 @@
       <stdout>ID 287 gen 224 parent 266 top level 266 parent_uuid 0d0095f9-ffc2-644a-b2ff-433bdff7b1d3 uuid db17f9ee-a399-3b43-a28f-11efd6d3d56c path &lt;FS_TREE&gt;/@/.snapshots/10/snapshot</stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs subvolume list -a -puq (device:/dev/sda3)</name>
+      <name>/usr/bin/btrfs subvolume list -a -puq (device:/dev/sda3)</name>
     </Command>
     <Command>
-      <name>/sbin/btrfs subvolume show (device:/dev/sda2)</name>
+      <name>/usr/bin/btrfs subvolume show (device:/dev/sda2)</name>
       <stdout>/</stdout>
       <stdout>	Name: 			&lt;FS_TREE&gt;</stdout>
       <stdout>	UUID: 			ff08c18e-3fab-472b-9d0b-1e14b4d10242</stdout>
@@ -107,7 +107,7 @@
       <stdout>	  Usage exclusive:	16.00KiB</stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs subvolume show (device:/dev/sda3)</name>
+      <name>/usr/bin/btrfs subvolume show (device:/dev/sda3)</name>
       <stdout>/</stdout>
       <stdout>	Name: 			&lt;FS_TREE&gt;</stdout>
       <stdout>	UUID: 			d1eb014a-5fab-4fd2-991e-f804ab6a2f0a</stdout>

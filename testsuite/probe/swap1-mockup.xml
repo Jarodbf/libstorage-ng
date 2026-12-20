@@ -16,7 +16,7 @@
       <stdout>/dev/sda1: PARTUUID="adfaa695-51bf-4964-8f76-cf7397003c3f"</stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs --format json filesystem df (device:/dev/sda2)</name>
+      <name>/usr/bin/btrfs --format json filesystem df (device:/dev/sda2)</name>
       <stdout>{</stdout>
       <stdout>  "__header": {</stdout>
       <stdout>    "version": "1"</stdout>
@@ -50,18 +50,18 @@
       <stdout>}</stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs --version</name>
+      <name>/usr/bin/btrfs --version</name>
       <stdout>btrfs-progs v6.1.2</stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs filesystem show</name>
+      <name>/usr/bin/btrfs filesystem show</name>
       <stdout>Label: none  uuid: 0787c43b-2e18-4690-9d4c-d9a9bf2e8711</stdout>
       <stdout>	Total devices 1 FS bytes used 2.89GiB</stdout>
       <stdout>	devid    1 size 29.99GiB used 4.52GiB path /dev/sda2</stdout>
       <stdout></stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs qgroup show -rep --raw (device:/dev/sda2)</name>
+      <name>/usr/bin/btrfs qgroup show -rep --raw (device:/dev/sda2)</name>
       <stdout>Qgroupid    Referenced    Exclusive  Max referenced  Max exclusive Parent     Path </stdout>
       <stdout>--------    ----------    ---------  --------------  ------------- ------     ---- </stdout>
       <stdout>0/5              16384        16384            none           none -          &lt;toplevel&gt;</stdout>
@@ -80,11 +80,11 @@
       <stdout>1/0         2893553664     13606912            none           none -          &lt;0 member qgroups&gt;</stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs subvolume get-default (device:/dev/sda2)</name>
+      <name>/usr/bin/btrfs subvolume get-default (device:/dev/sda2)</name>
       <stdout>ID 266 gen 88 top level 265 path @/.snapshots/1/snapshot</stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs subvolume list -a -puq (device:/dev/sda2)</name>
+      <name>/usr/bin/btrfs subvolume list -a -puq (device:/dev/sda2)</name>
       <stdout>ID 256 gen 31 parent 5 top level 5 parent_uuid -                                    uuid 5667b11f-1b9a-eb4c-8085-e47881f11001 path @</stdout>
       <stdout>ID 257 gen 93 parent 256 top level 256 parent_uuid -                                    uuid d69382df-a232-5240-b64f-255d41c47868 path &lt;FS_TREE&gt;/@/var</stdout>
       <stdout>ID 258 gen 87 parent 256 top level 256 parent_uuid -                                    uuid c93788fa-cf35-1a48-9b95-fd82067b2fb1 path &lt;FS_TREE&gt;/@/usr/local</stdout>
@@ -99,7 +99,7 @@
       <stdout>ID 267 gen 49 parent 265 top level 265 parent_uuid 0728e28e-8b6a-cf48-b43b-975ed3b80e1a uuid a0bab3f5-dd3d-574d-aa64-d9fc12cb4be7 path &lt;FS_TREE&gt;/@/.snapshots/2/snapshot</stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs subvolume show (device:/dev/sda2)</name>
+      <name>/usr/bin/btrfs subvolume show (device:/dev/sda2)</name>
       <stdout>/</stdout>
       <stdout>	Name: 			&lt;FS_TREE&gt;</stdout>
       <stdout>	UUID: 			b5334bab-5685-458e-81e2-5a27e0a9d372</stdout>

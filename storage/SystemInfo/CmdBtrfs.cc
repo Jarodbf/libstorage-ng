@@ -677,7 +677,9 @@ namespace storage
 	query_version();
 
 	// buggy in 6.1, reported, assume fixed in 6.2 (2023-01-04)
-	return major >= 7 || (major == 6 && minor >= 2);
+	// Debian: still buggy in 6.2 (Debian 12), "qgroup show" with JSON output
+	// aborts ("INTERNAL ERROR: unknown unit base"), so JSON from 6.3 on
+	return major >= 7 || (major == 6 && minor >= 3);
     }
 
 

@@ -11,40 +11,40 @@
     </Command>
     <Command>
       <!-- output faked -->
-      <name>/sbin/btrfs --version</name>
+      <name>/usr/bin/btrfs --version</name>
       <stdout>btrfs-progs v6.0</stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs filesystem df (device:/dev/sdc1)</name>
+      <name>/usr/bin/btrfs filesystem df (device:/dev/sdc1)</name>
       <stdout>Data, single: total=8.00MiB, used=64.00KiB</stdout>
       <stdout>System, DUP: total=8.00MiB, used=16.00KiB</stdout>
       <stdout>Metadata, DUP: total=256.00MiB, used=128.00KiB</stdout>
       <stdout>GlobalReserve, single: total=16.00MiB, used=0.00B</stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs filesystem show</name>
+      <name>/usr/bin/btrfs filesystem show</name>
       <stdout>Label: none  uuid: e5d4d2c5-090a-46b3-9c77-b3176ce00a94</stdout>
       <stdout>	Total devices 1 FS bytes used 208.00KiB</stdout>
       <stdout>	devid    1 size 27.94GiB used 536.00MiB path /dev/sdc1</stdout>
       <stdout></stdout>
     </Command>
     <Command>
-      <name>/sbin/btrfs qgroup show -rep --raw (device:/dev/sdc1)</name>
+      <name>/usr/bin/btrfs qgroup show -rep --raw (device:/dev/sdc1)</name>
       <stderr>ERROR: can't list qgroups: quotas not enabled</stderr>
       <exit-code>1</exit-code>
     </Command>
     <Command>
-      <name>/sbin/btrfs subvolume get-default (device:/dev/sdc1)</name>
+      <name>/usr/bin/btrfs subvolume get-default (device:/dev/sdc1)</name>
       <stdout>ID 5 (FS_TREE)</stdout>
     </Command>
     <Command>
       <!-- output faked -->
-      <name>/sbin/btrfs subvolume list -a -puq (device:/dev/sdc1)</name>
+      <name>/usr/bin/btrfs subvolume list -a -puq (device:/dev/sdc1)</name>
       <stdout>ID 269 gen 22 parent 5 top level 5 parent_uuid - uuid 891bfe67-410b-904e-a0b0-0d6a7ada05d8 path \x2f</stdout>
     </Command>
     <Command>
       <!-- output faked -->
-      <name>/sbin/btrfs subvolume show (device:/dev/sdc1)</name>
+      <name>/usr/bin/btrfs subvolume show (device:/dev/sdc1)</name>
       <stdout>/</stdout>
       <stdout>	Name: 			&lt;FS_TREE&gt;</stdout>
       <stdout>	UUID: 			ff08c18e-3fab-472b-9d0b-1e14b4d10253</stdout>

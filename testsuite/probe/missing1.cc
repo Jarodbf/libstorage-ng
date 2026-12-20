@@ -31,7 +31,7 @@ BOOST_AUTO_TEST_CASE(probe)
     BOOST_REQUIRE_EQUAL(probe_messages.size(), 3);
     BOOST_CHECK_EQUAL(probe_messages[0], "begin:");
     BOOST_CHECK_EQUAL(probe_messages[1], "missing-command: message = 'Probing file systems failed', "
-		      "what = 'Command not found: \"/sbin/btrfs filesystem show\"', "
-		      "command = '/sbin/btrfs filesystem show', used-features = 8");
+		      "what = 'Command not found: \"/usr/bin/btrfs filesystem show\"', "
+		      "command = '/usr/bin/btrfs filesystem show', used-features = 8");
     BOOST_CHECK_EQUAL(probe_messages[2], "end:");
 }

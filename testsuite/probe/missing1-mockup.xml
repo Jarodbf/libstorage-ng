@@ -14,8 +14,8 @@
     </Command>
     <Command>
       <!-- output faked -->
-      <name>/sbin/btrfs filesystem show</name>
-      <stderr>bash: /sbin/btrfs: No such file or directory</stderr>
+      <name>/usr/bin/btrfs filesystem show</name>
+      <stderr>bash: /usr/bin/btrfs: No such file or directory</stderr>
       <exit-code>127</exit-code>
     </Command>
     <Command>

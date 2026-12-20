@@ -1639,7 +1639,16 @@ namespace storage
 	const Partition* partition_rhs = to_partition(action->get_device(commit_data.actiongraph, RHS));
 	const Partitionable* partitionable = get_partitionable();
 
-	SystemCmd::Args cmd_args = { PARTED_BIN, "--script" };
+	// Debian: in script mode upstream parted (3.5 in Debian 12) refuses to shrink a
+	// partition ("Shrinking a partition can cause data loss, are you sure you want
+	// to continue?") and, without SUSE's --ignore-busy, to resize a mounted one
+	// ("Partition ... is being used. Are you sure you want to continue?"). The
+	// questions are then answered on stdin, with parted's "pretend input tty" mode
+	// (LC_ALL=C: the answer is "Yes"); the kernel is told the new size as usual.
+	const bool shrink = partition_rhs->get_region().get_end() < get_region().get_end();
+	const bool answer = shrink || !PartedVersion::supports_ignore_busy();
+
+	SystemCmd::Args cmd_args = { PARTED_BIN, answer ? "---pretend-input-tty" : "--script" };
 
 	if (PartedVersion::supports_ignore_busy())
 	    cmd_args << "--ignore-busy";
@@ -1652,7 +1661,11 @@ namespace storage
 
 	wait_for_devices({ get_non_impl() });
 
-	SystemCmd cmd(cmd_args, SystemCmd::DoThrow);
+	SystemCmd::Options cmd_options(cmd_args, SystemCmd::DoThrow);
+	if (answer)
+	    cmd_options.stdin_text = "Yes\nYes\n";
+
+	SystemCmd cmd(cmd_options);
     }
 
 
