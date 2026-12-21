@@ -768,9 +768,12 @@ namespace storage
 	}
 	else
 	{
-	    // Debian: stop the bcache device of the backing device through sysfs
-	    bcache_tools::sysfs_write(bcache_tools::sysfs_dir(get_backing_device()->get_name()) +
-				      "/bcache/stop", "1");
+	    // Debian: stop the bcache device of the backing device through sysfs,
+	    // then wait until the kernel has released the backing device (wipefs
+	    // fails with "Device or resource busy" before)
+	    const string dir = bcache_tools::sysfs_dir(get_backing_device()->get_name()) + "/bcache";
+	    bcache_tools::sysfs_write(dir + "/stop", "1");
+	    bcache_tools::wait_for_removal(dir);
 	}
 
 	wait_for_detach_devices({ get_non_impl() });

@@ -86,6 +86,22 @@ namespace storage
 	}
 
 
+	// Waits until a sysfs path is gone (the kernel releases bcache devices
+	// asynchronously after "stop" or "unregister"), at most timeout seconds.
+	inline void
+	wait_for_removal(const std::string& path, int timeout = 20)
+	{
+	    for (int i = 0; i < timeout * 10; ++i)
+	    {
+		if (access(path.c_str(), F_OK) != 0)
+		    return;
+		usleep(100000);
+	    }
+
+	    y2war("still there after " << timeout << " s: " << path);
+	}
+
+
 	// Loads the bcache module and registers a bcache device (backing or
 	// caching). An already registered device is not an error: the udev rule of
 	// bcache-tools may have registered it first.
